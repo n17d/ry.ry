@@ -1,0 +1,497 @@
+
+:root {
+    --background: #080d16;
+    --panel: rgba(16, 26, 41, 0.86);
+    --panel-solid: #101a29;
+    --panel-hover: #16263a;
+    --blue: #83cfff;
+    --blue-bright: #b4e5ff;
+    --silver: #d4e0ed;
+    --muted: #788da5;
+    --border: rgba(130, 185, 225, 0.19);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 24px;
+    background-color: var(--background);
+    color: var(--silver);
+    font-family: 'Inter', sans-serif;
+
+    background-image:
+        radial-gradient(ellipse at 50% 15%, rgba(120, 200, 255, 0.16) 0%, transparent 55%),
+        radial-gradient(ellipse at 15% 85%, rgba(90, 220, 210, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 70%, rgba(170, 150, 255, 0.08) 0%, transparent 50%),
+        linear-gradient(180deg, #0a1322 0%, var(--background) 60%);
+    background-attachment: fixed;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* BACKGROUND: crystal haze, rising low-poly crystals and a slowly turning magic circle */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::before {
+    inset: 0;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22600%22%3E%3Cg transform=%22translate(60 80) rotate(10)%22 fill=%22rgb(200,245,255)%22 opacity=%220.95%22%3E%3Cpath d=%22M-6.4 0.0L0.0 -12.8L1.0 -1.3Z%22 fill-opacity=%221%22/%3E%3Cpath d=%22M0.0 -12.8L6.4 0.0L1.0 -1.3Z%22 fill-opacity=%220.7%22/%3E%3Cpath d=%22M6.4 0.0L0.0 10.2L1.0 -1.3Z%22 fill-opacity=%220.4%22/%3E%3Cpath d=%22M0.0 10.2L-6.4 0.0L1.0 -1.3Z%22 fill-opacity=%220.6%22/%3E%3C/g%3E%3Cg transform=%22translate(410 140) rotate(-25)%22 fill=%22rgb(200,245,255)%22 opacity=%220.85%22%3E%3Cpath d=%22M-5.2 0.0L0.0 -10.4L0.8 -1.0Z%22 fill-opacity=%221%22/%3E%3Cpath d=%22M0.0 -10.4L5.2 0.0L0.8 -1.0Z%22 fill-opacity=%220.7%22/%3E%3Cpath d=%22M5.2 0.0L0.0 8.3L0.8 -1.0Z%22 fill-opacity=%220.4%22/%3E%3Cpath d=%22M0.0 8.3L-5.2 0.0L0.8 -1.0Z%22 fill-opacity=%220.6%22/%3E%3C/g%3E%3Cg transform=%22translate(250 330) rotate(35)%22 fill=%22rgb(200,245,255)%22 opacity=%220.9%22%3E%3Cpath d=%22M-8.0 0.0L0.0 -16.0L1.2 -1.6Z%22 fill-opacity=%221%22/%3E%3Cpath d=%22M0.0 -16.0L8.0 0.0L1.2 -1.6Z%22 fill-opacity=%220.7%22/%3E%3Cpath d=%22M8.0 0.0L0.0 12.8L1.2 -1.6Z%22 fill-opacity=%220.4%22/%3E%3Cpath d=%22M0.0 12.8L-8.0 0.0L1.2 -1.6Z%22 fill-opacity=%220.6%22/%3E%3C/g%3E%3Cg transform=%22translate(520 470) rotate(-10)%22 fill=%22rgb(206,190,255)%22 opacity=%220.8%22%3E%3Cpath d=%22M-6.0 0.0L0.0 -12.0L0.9 -1.2Z%22 fill-opacity=%221%22/%3E%3Cpath d=%22M0.0 -12.0L6.0 0.0L0.9 -1.2Z%22 fill-opacity=%220.7%22/%3E%3Cpath d=%22M6.0 0.0L0.0 9.6L0.9 -1.2Z%22 fill-opacity=%220.4%22/%3E%3Cpath d=%22M0.0 9.6L-6.0 0.0L0.9 -1.2Z%22 fill-opacity=%220.6%22/%3E%3C/g%3E%3Cg transform=%22translate(130 520) rotate(50)%22 fill=%22rgb(200,245,255)%22 opacity=%220.85%22%3E%3Cpath d=%22M-4.8 0.0L0.0 -9.6L0.7 -1.0Z%22 fill-opacity=%221%22/%3E%3Cpath d=%22M0.0 -9.6L4.8 0.0L0.7 -1.0Z%22 fill-opacity=%220.7%22/%3E%3Cpath d=%22M4.8 0.0L0.0 7.7L0.7 -1.0Z%22 fill-opacity=%220.4%22/%3E%3Cpath d=%22M0.0 7.7L-4.8 0.0L0.7 -1.0Z%22 fill-opacity=%220.6%22/%3E%3C/g%3E%3Cg transform=%22translate(340 40) rotate(-40)%22 fill=%22rgb(206,190,255)%22 opacity=%220.75%22%3E%3Cpath d=%22M-4.4 0.0L0.0 -8.8L0.7 -0.9Z%22 fill-opacity=%221%22/%3E%3Cpath d=%22M0.0 -8.8L4.4 0.0L0.7 -0.9Z%22 fill-opacity=%220.7%22/%3E%3Cpath d=%22M4.4 0.0L0.0 7.0L0.7 -0.9Z%22 fill-opacity=%220.4%22/%3E%3Cpath d=%22M0.0 7.0L-4.4 0.0L0.7 -0.9Z%22 fill-opacity=%220.6%22/%3E%3C/g%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22900%22 height=%22900%22%3E%3Cg transform=%22translate(120 200) rotate(20)%22 fill=%22rgb(200,245,255)%22 opacity=%220.65%22%3E%3Cpath d=%22M-3.6 0.0L0.0 -7.2L0.5 -0.7Z%22 fill-opacity=%221%22/%3E%3Cpath d=%22M0.0 -7.2L3.6 0.0L0.5 -0.7Z%22 fill-opacity=%220.7%22/%3E%3Cpath d=%22M3.6 0.0L0.0 5.8L0.5 -0.7Z%22 fill-opacity=%220.4%22/%3E%3Cpath d=%22M0.0 5.8L-3.6 0.0L0.5 -0.7Z%22 fill-opacity=%220.6%22/%3E%3C/g%3E%3Cg transform=%22translate(700 90) rotate(-30)%22 fill=%22rgb(200,245,255)%22 opacity=%220.6%22%3E%3Cpath d=%22M-4.0 0.0L0.0 -8.0L0.6 -0.8Z%22 fill-opacity=%221%22/%3E%3Cpath d=%22M0.0 -8.0L4.0 0.0L0.6 -0.8Z%22 fill-opacity=%220.7%22/%3E%3Cpath d=%22M4.0 0.0L0.0 6.4L0.6 -0.8Z%22 fill-opacity=%220.4%22/%3E%3Cpath d=%22M0.0 6.4L-4.0 0.0L0.6 -0.8Z%22 fill-opacity=%220.6%22/%3E%3C/g%3E%3Cg transform=%22translate(480 610) rotate(45)%22 fill=%22rgb(206,190,255)%22 opacity=%220.55%22%3E%3Cpath d=%22M-3.2 0.0L0.0 -6.4L0.5 -0.6Z%22 fill-opacity=%221%22/%3E%3Cpath d=%22M0.0 -6.4L3.2 0.0L0.5 -0.6Z%22 fill-opacity=%220.7%22/%3E%3Cpath d=%22M3.2 0.0L0.0 5.1L0.5 -0.6Z%22 fill-opacity=%220.4%22/%3E%3Cpath d=%22M0.0 5.1L-3.2 0.0L0.5 -0.6Z%22 fill-opacity=%220.6%22/%3E%3C/g%3E%3Cg transform=%22translate(820 720) rotate(-15)%22 fill=%22rgb(200,245,255)%22 opacity=%220.65%22%3E%3Cpath d=%22M-3.6 0.0L0.0 -7.2L0.5 -0.7Z%22 fill-opacity=%221%22/%3E%3Cpath d=%22M0.0 -7.2L3.6 0.0L0.5 -0.7Z%22 fill-opacity=%220.7%22/%3E%3Cpath d=%22M3.6 0.0L0.0 5.8L0.5 -0.7Z%22 fill-opacity=%220.4%22/%3E%3Cpath d=%22M0.0 5.8L-3.6 0.0L0.5 -0.7Z%22 fill-opacity=%220.6%22/%3E%3C/g%3E%3Cg transform=%22translate(300 820) rotate(60)%22 fill=%22rgb(200,245,255)%22 opacity=%220.55%22%3E%3Cpath d=%22M-3.2 0.0L0.0 -6.4L0.5 -0.6Z%22 fill-opacity=%221%22/%3E%3Cpath d=%22M0.0 -6.4L3.2 0.0L0.5 -0.6Z%22 fill-opacity=%220.7%22/%3E%3Cpath d=%22M3.2 0.0L0.0 5.1L0.5 -0.6Z%22 fill-opacity=%220.4%22/%3E%3Cpath d=%22M0.0 5.1L-3.2 0.0L0.5 -0.6Z%22 fill-opacity=%220.6%22/%3E%3C/g%3E%3Cg transform=%22translate(860 380) rotate(-50)%22 fill=%22rgb(206,190,255)%22 opacity=%220.55%22%3E%3Cpath d=%22M-2.8 0.0L0.0 -5.6L0.4 -0.6Z%22 fill-opacity=%221%22/%3E%3Cpath d=%22M0.0 -5.6L2.8 0.0L0.4 -0.6Z%22 fill-opacity=%220.7%22/%3E%3Cpath d=%22M2.8 0.0L0.0 4.5L0.4 -0.6Z%22 fill-opacity=%220.4%22/%3E%3Cpath d=%22M0.0 4.5L-2.8 0.0L0.4 -0.6Z%22 fill-opacity=%220.6%22/%3E%3C/g%3E%3Cg transform=%22translate(40 640) rotate(5)%22 fill=%22rgb(200,245,255)%22 opacity=%220.55%22%3E%3Cpath d=%22M-3.2 0.0L0.0 -6.4L0.5 -0.6Z%22 fill-opacity=%221%22/%3E%3Cpath d=%22M0.0 -6.4L3.2 0.0L0.5 -0.6Z%22 fill-opacity=%220.7%22/%3E%3Cpath d=%22M3.2 0.0L0.0 5.1L0.5 -0.6Z%22 fill-opacity=%220.4%22/%3E%3Cpath d=%22M0.0 5.1L-3.2 0.0L0.5 -0.6Z%22 fill-opacity=%220.6%22/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 600px 600px, 900px 900px;
+    filter: blur(0.6px) drop-shadow(0 0 4px rgba(150, 225, 255, 0.9));
+    animation: motes-rise 60s linear infinite, motes-glow 6s ease-in-out infinite alternate;
+}
+
+body::after {
+    top: 50%;
+    left: 50%;
+    width: min(820px, 110vmin);
+    aspect-ratio: 1;
+    background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-100 -100 200 200%22 fill=%22none%22 stroke=%22%23dff6ff%22%3E%3Ccircle r=%2296%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2291%22 stroke-width=%22.3%22/%3E%3Ccircle r=%2272%22 stroke-width=%22.5%22/%3E%3Ccircle r=%2240%22 stroke-width=%22.4%22/%3E%3Ccircle r=%2212%22 stroke-width=%22.4%22/%3E%3Cpath stroke-width=%22.35%22 d=%22M0.00 -91.00L0.00 -96.00M7.93 -90.65L8.15 -93.14M15.80 -89.62L16.24 -92.08M23.55 -87.90L24.20 -90.31M31.12 -85.51L31.98 -87.86M38.46 -82.47L39.51 -84.74M45.50 -78.81L48.00 -83.14M52.20 -74.54L53.63 -76.59M58.49 -69.71L60.10 -71.63M64.35 -64.35L66.11 -66.11M69.71 -58.49L71.63 -60.10M74.54 -52.20L76.59 -53.63M78.81 -45.50L83.14 -48.00M82.47 -38.46L84.74 -39.51M85.51 -31.12L87.86 -31.98M87.90 -23.55L90.31 -24.20M89.62 -15.80L92.08 -16.24M90.65 -7.93L93.14 -8.15M91.00 0.00L96.00 0.00M90.65 7.93L93.14 8.15M89.62 15.80L92.08 16.24M87.90 23.55L90.31 24.20M85.51 31.12L87.86 31.98M82.47 38.46L84.74 39.51M78.81 45.50L83.14 48.00M74.54 52.20L76.59 53.63M69.71 58.49L71.63 60.10M64.35 64.35L66.11 66.11M58.49 69.71L60.10 71.63M52.20 74.54L53.63 76.59M45.50 78.81L48.00 83.14M38.46 82.47L39.51 84.74M31.12 85.51L31.98 87.86M23.55 87.90L24.20 90.31M15.80 89.62L16.24 92.08M7.93 90.65L8.15 93.14M0.00 91.00L0.00 96.00M-7.93 90.65L-8.15 93.14M-15.80 89.62L-16.24 92.08M-23.55 87.90L-24.20 90.31M-31.12 85.51L-31.98 87.86M-38.46 82.47L-39.51 84.74M-45.50 78.81L-48.00 83.14M-52.20 74.54L-53.63 76.59M-58.49 69.71L-60.10 71.63M-64.35 64.35L-66.11 66.11M-69.71 58.49L-71.63 60.10M-74.54 52.20L-76.59 53.63M-78.81 45.50L-83.14 48.00M-82.47 38.46L-84.74 39.51M-85.51 31.12L-87.86 31.98M-87.90 23.55L-90.31 24.20M-89.62 15.80L-92.08 16.24M-90.65 7.93L-93.14 8.15M-91.00 0.00L-96.00 0.00M-90.65 -7.93L-93.14 -8.15M-89.62 -15.80L-92.08 -16.24M-87.90 -23.55L-90.31 -24.20M-85.51 -31.12L-87.86 -31.98M-82.47 -38.46L-84.74 -39.51M-78.81 -45.50L-83.14 -48.00M-74.54 -52.20L-76.59 -53.63M-69.71 -58.49L-71.63 -60.10M-64.35 -64.35L-66.11 -66.11M-58.49 -69.71L-60.10 -71.63M-52.20 -74.54L-53.63 -76.59M-45.50 -78.81L-48.00 -83.14M-38.46 -82.47L-39.51 -84.74M-31.12 -85.51L-31.98 -87.86M-23.55 -87.90L-24.20 -90.31M-15.80 -89.62L-16.24 -92.08M-7.93 -90.65L-8.15 -93.14%22/%3E%3Cg stroke-width=%22.45%22%3E%3Cpath transform=%22translate(10.70 -81.30) rotate(7.5)%22 d=%22M-2-3L2-3M0-3L0 3%22/%3E%3Cpath transform=%22translate(31.38 -75.76) rotate(22.5)%22 d=%22M-2 3L0-3L2 3%22/%3E%3Cpath transform=%22translate(49.92 -65.05) rotate(37.5)%22 d=%22M-2-2L2 2M-2 2L2-2%22/%3E%3Cpath transform=%22translate(65.05 -49.92) rotate(52.5)%22 d=%22M-2-3L-2 3L2 3%22/%3E%3Cpath transform=%22translate(75.76 -31.38) rotate(67.5)%22 d=%22M-2-3L2-3M0-3L0 3%22/%3E%3Cpath transform=%22translate(81.30 -10.70) rotate(82.5)%22 d=%22M-2 3L0-3L2 3%22/%3E%3Cpath transform=%22translate(81.30 10.70) rotate(97.5)%22 d=%22M-2-2L2 2M-2 2L2-2%22/%3E%3Cpath transform=%22translate(75.76 31.38) rotate(112.5)%22 d=%22M-2-3L-2 3L2 3%22/%3E%3Cpath transform=%22translate(65.05 49.92) rotate(127.5)%22 d=%22M-2-3L2-3M0-3L0 3%22/%3E%3Cpath transform=%22translate(49.92 65.05) rotate(142.5)%22 d=%22M-2 3L0-3L2 3%22/%3E%3Cpath transform=%22translate(31.38 75.76) rotate(157.5)%22 d=%22M-2-2L2 2M-2 2L2-2%22/%3E%3Cpath transform=%22translate(10.70 81.30) rotate(172.5)%22 d=%22M-2-3L-2 3L2 3%22/%3E%3Cpath transform=%22translate(-10.70 81.30) rotate(187.5)%22 d=%22M-2-3L2-3M0-3L0 3%22/%3E%3Cpath transform=%22translate(-31.38 75.76) rotate(202.5)%22 d=%22M-2 3L0-3L2 3%22/%3E%3Cpath transform=%22translate(-49.92 65.05) rotate(217.5)%22 d=%22M-2-2L2 2M-2 2L2-2%22/%3E%3Cpath transform=%22translate(-65.05 49.92) rotate(232.5)%22 d=%22M-2-3L-2 3L2 3%22/%3E%3Cpath transform=%22translate(-75.76 31.38) rotate(247.5)%22 d=%22M-2-3L2-3M0-3L0 3%22/%3E%3Cpath transform=%22translate(-81.30 10.70) rotate(262.5)%22 d=%22M-2 3L0-3L2 3%22/%3E%3Cpath transform=%22translate(-81.30 -10.70) rotate(277.5)%22 d=%22M-2-2L2 2M-2 2L2-2%22/%3E%3Cpath transform=%22translate(-75.76 -31.38) rotate(292.5)%22 d=%22M-2-3L-2 3L2 3%22/%3E%3Cpath transform=%22translate(-65.05 -49.92) rotate(307.5)%22 d=%22M-2-3L2-3M0-3L0 3%22/%3E%3Cpath transform=%22translate(-49.92 -65.05) rotate(322.5)%22 d=%22M-2 3L0-3L2 3%22/%3E%3Cpath transform=%22translate(-31.38 -75.76) rotate(337.5)%22 d=%22M-2-2L2 2M-2 2L2-2%22/%3E%3Cpath transform=%22translate(-10.70 -81.30) rotate(352.5)%22 d=%22M-2-3L-2 3L2 3%22/%3E%3C/g%3E%3Cpath stroke-width=%22.45%22 d=%22M0.00 -72.00L62.35 36.00L-62.35 36.00ZM62.35 -36.00L0.00 72.00L-62.35 -36.00Z%22/%3E%3Cpath stroke-width=%22.35%22 d=%22M6.00 -10.39L20.00 -34.64M12.00 0.00L40.00 0.00M6.00 10.39L20.00 34.64M-6.00 10.39L-20.00 34.64M-12.00 0.00L-40.00 0.00M-6.00 -10.39L-20.00 -34.64%22/%3E%3Cg stroke-width=%22.4%22%3E%3Ccircle cx=%220.00%22 cy=%22-72.00%22 r=%223.2%22/%3E%3Ccircle cx=%2262.35%22 cy=%22-36.00%22 r=%223.2%22/%3E%3Ccircle cx=%2262.35%22 cy=%2236.00%22 r=%223.2%22/%3E%3Ccircle cx=%220.00%22 cy=%2272.00%22 r=%223.2%22/%3E%3Ccircle cx=%22-62.35%22 cy=%2236.00%22 r=%223.2%22/%3E%3Ccircle cx=%22-62.35%22 cy=%22-36.00%22 r=%223.2%22/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+    opacity: 0.11;
+    filter: blur(1px) drop-shadow(0 0 6px #83cfff);
+    transform: translate(-50%, -50%);
+    animation: circle-turn 180s linear infinite;
+}
+
+/* Film grain on the background only (behind the content), shifting a few times a second */
+
+html::after {
+    content: "";
+    position: fixed;
+    inset: -100px;
+    z-index: -1;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E");
+    opacity: 0.07;
+    animation: grain 1s steps(4) infinite;
+}
+
+@keyframes grain {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-37px, 23px); }
+    50% { transform: translate(29px, -41px); }
+    75% { transform: translate(-18px, -27px); }
+    100% { transform: translate(43px, 31px); }
+}
+
+@keyframes motes-rise {
+    to { background-position: 0 -600px, 0 -900px; }
+}
+
+@keyframes motes-glow {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
+}
+
+@keyframes circle-turn {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after,
+    html::after { animation: none; }
+}
+
+/* NAVIGATION */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--silver);
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.system-status {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.system-status {
+    color: var(--blue);
+}
+
+.system-status[data-status="idle"] { --status: #f0cf7a; }
+.system-status[data-status="dnd"] { --status: #ff8a8a; }
+.system-status[data-status="offline"],
+.system-status[data-status="unknown"] { --status: var(--muted); }
+
+.system-status[data-status] { color: var(--status, var(--blue)); }
+.system-status[data-status] .status-dot { background: var(--status, var(--blue)); box-shadow: 0 0 9px var(--status, var(--blue)); }
+.system-status[data-status="offline"] .status-dot,
+.system-status[data-status="unknown"] .status-dot { box-shadow: none; }
+
+.status-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--blue);
+    border-radius: 50%;
+    margin-right: 6px;
+    box-shadow: 0 0 9px var(--blue);
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    text-align: center;
+    padding: 75px 0 50px;
+}
+
+.hero-label,
+.section-label {
+    color: var(--blue);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.avatar {
+    width: 105px;
+    height: 105px;
+    margin: 27px auto 20px;
+    overflow: hidden;
+
+    background: linear-gradient(145deg, #344c68, #121d2c);
+    border: 1px solid rgba(160, 215, 255, 0.5);
+    border-radius: 50%;
+
+    box-shadow: 0 0 35px rgba(90, 180, 255, 0.13);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: #edf5ff;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.subtitle a {
+    color: var(--blue);
+}
+
+.subtitle a:hover {
+    text-decoration: underline;
+}
+
+.socials {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 25px;
+}
+
+.socials a {
+    padding: 9px 13px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #a9bfd5;
+
+    border: 1px solid var(--border);
+    background: rgba(20, 38, 58, 0.6);
+
+    transition: 0.2s ease;
+}
+
+.socials a:hover {
+    color: #07101a;
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+/* CATEGORY GRID */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.category-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-height: 155px;
+    padding: 20px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+    overflow: hidden;
+
+    transition: 0.25s ease;
+}
+
+.category-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 35%;
+    height: 1px;
+    background: var(--blue);
+    opacity: 0.6;
+}
+
+.category-card:hover {
+    background: var(--panel-hover);
+    border-color: rgba(131, 207, 255, 0.65);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(55, 140, 210, 0.09);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    color: #607d9b;
+    letter-spacing: 2px;
+}
+
+.card-content {
+    margin-top: 20px;
+}
+
+.card-content h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #e2edf8;
+}
+
+.card-content p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.card-arrow {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    color: var(--blue);
+    font-size: 17px;
+    opacity: 0.7;
+}
+
+/* CURRENTLY PLAYING */
+
+.currently-playing {
+    margin-top: 15px;
+    padding: 23px;
+
+    background: var(--panel);
+    border: 1px solid var(--border);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-header h2 {
+    margin-top: 9px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.live-indicator {
+    color: var(--blue);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.game {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-top: 23px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.game-cover {
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(145deg, #527e9e, #1a3045);
+    border: 1px solid #729dbd;
+
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 27px;
+    overflow: hidden;
+}
+
+.game-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.game-label {
+    color: var(--blue);
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.game-info h3 {
+    margin-top: 6px;
+    font-size: 15px;
+}
+
+.game-info p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.game-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.game-info p:empty { display: none; }
+
+.game-info .activity-timer {
+    color: var(--blue);
+    font-variant-numeric: tabular-nums;
+}
+
+.activity-progress {
+    height: 3px;
+    margin-top: 9px;
+    background: var(--border);
+}
+
+.activity-progress div {
+    width: 0;
+    height: 100%;
+    background: var(--blue);
+}
+
+.live-indicator.idle { color: var(--muted); }
+
+.live-indicator.idle .status-dot {
+    background: var(--muted);
+    box-shadow: none;
+}
+
+/* FOOTER */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 30px;
+    padding: 17px 0;
+
+    border-top: 1px solid var(--border);
+
+    color: #60758b;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    .hero {
+        padding: 60px 0 40px;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card {
+        min-height: 135px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .topbar-right {
+        gap: 10px;
+    }
+}

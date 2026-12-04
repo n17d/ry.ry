@@ -1,0 +1,25 @@
+.archive-head { padding: 45px 0 28px; }
+.archive-head h1 {
+    margin-top: 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+.projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+.projects .empty {
+    grid-column: 1 / -1; padding: 70px 20px; text-align: center;
+    color: var(--muted); font-size: 13px;
+    background: var(--panel); border: 1px solid var(--border);
+}
+
+.project { background: var(--panel); border: 1px solid var(--border); overflow-wrap: anywhere; }
+.project img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.project-body { padding: 20px; }
+.project h2 { font-family: 'Orbitron', sans-serif; font-size: 15px; letter-spacing: 1px; }
+.project .note { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; }
+.project p { margin-top: 12px; font-size: 13px; line-height: 1.6; }
+.project-tags, .project-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.project-tags span { padding: 4px 8px; font-size: 11px; color: var(--blue); border: 1px solid var(--border); }
+.project-links a { padding: 9px 13px; font-size: 11px; border: 1px solid var(--border); }
+.project-links a:hover { color: #07101a; background: var(--blue); }

@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ryry</title>
+    <meta name="description" content="Personal digital archive: the games I play, things I build, and the movies, shows and music I love.">
+    <meta name="theme-color" content="#83cfff">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ryry">
+    <meta property="og:title" content="ryry">
+    <meta property="og:description" content="Personal digital archive: the games I play, things I build, and the movies, shows and music I love.">
+    <meta property="og:url" content="https://n17d.github.io/ry.ry/">
+    <meta property="og:image" content="https://n17d.github.io/ry.ry/images/rei.jpg">
+    <meta name="twitter:card" content="summary">
+    
+    <link rel="icon" type="image/png" href="images/favicon-circle.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="index.html" class="logo">ry<span>.</span>ry</a>
+
+        <div class="topbar-right">
+            <span class="system-status" id="discordStatus">
+                <span class="status-dot"></span>
+                <span id="discordStatusText">CONNECTING</span>
+            </span>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- PROFILE -->
+
+        <section class="hero">
+
+            <div class="hero-label">PERSONAL DIGITAL ARCHIVE // 001</div>
+
+            <div class="avatar">
+                <img src="images/rei.jpg" alt="">
+            </div>
+
+            <h1><span>ryry</span></h1>
+
+            <p class="subtitle">
+                Discord : <a id="discordHandle" href="https://discord.com/users/455423034136723490">profile</a>
+            </p>
+
+            <div class="socials">
+                <a href="https://x.com/reiiiva">X</a>
+                <a href="https://github.com/n17d">GITHUB</a>
+            </div>
+
+        </section>
+
+
+        <!-- MAIN CATEGORIES -->
+
+        <section class="categories">
+
+            <a href="games.html" class="category-card">
+                <div class="card-top">
+                    <span class="card-number">01</span>
+                </div>
+
+                <div class="card-content">
+                    <h2>GAMES</h2>
+                    <p>Game Archive</p>
+                </div>
+
+                <span class="card-arrow">↗</span>
+            </a>
+
+
+            <a href="projects.html" class="category-card">
+                <div class="card-top">
+                    <span class="card-number">02</span>
+                </div>
+
+                <div class="card-content">
+                    <h2>PROJECTS</h2>
+                    <p>Things I've built</p>
+                </div>
+
+                <span class="card-arrow">↗</span>
+            </a>
+
+
+            <a href="movies.html" class="category-card">
+                <div class="card-top">
+                    <span class="card-number">03</span>
+                </div>
+
+                <div class="card-content">
+                    <h2>MOVIES</h2>
+                    <p>Movie Archive</p>
+                </div>
+
+                <span class="card-arrow">↗</span>
+            </a>
+
+
+            <a href="music.html" class="category-card">
+                <div class="card-top">
+                    <span class="card-number">04</span>
+                </div>
+
+                <div class="card-content">
+                    <h2>MUSIC</h2>
+                    <p>Music Archive</p>
+                </div>
+
+                <span class="card-arrow">↗</span>
+            </a>
+
+        </section>
+
+
+        <!-- CURRENTLY PLAYING -->
+
+        <section class="currently-playing">
+
+            <div class="section-header">
+                <div>
+                    <span class="section-label">LIVE ACTIVITY</span>
+                    <h2 id="activityHeading">Current activity</h2>
+                </div>
+
+                <span class="live-indicator idle" id="liveIndicator">
+                    <span class="status-dot"></span>
+                    <span id="liveText">IDLE</span>
+                </span>
+            </div>
+
+            <div class="game">
+
+                <div class="game-cover" id="gameCover">
+                    <span>–</span>
+                </div>
+
+                <div class="game-info" aria-live="polite">
+                    <span class="game-label" id="gameLabel" hidden>CURRENT GAME</span>
+                    <h3 id="gameName">Loading…</h3>
+                    <p id="gameTime"></p>
+                    <div aria-live="off">
+                        <p class="activity-timer" id="activityTimer" hidden></p>
+                        <div class="activity-progress" id="activityProgress" hidden><div id="activityProgressBar"></div></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            <span>PERSONAL ARCHIVE</span>
+        </footer>
+
+    </main>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ryry // music</title>
+    <meta name="description" content="Albums and songs I listen to, with my ratings.">
+    <meta name="theme-color" content="#83cfff">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ryry">
+    <meta property="og:title" content="ryry // music">
+    <meta property="og:description" content="Albums and songs I listen to, with my ratings.">
+    <meta property="og:url" content="https://n17d.github.io/ry.ry/music.html">
+    <meta property="og:image" content="https://n17d.github.io/ry.ry/images/rei.jpg">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="images/favicon-circle.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/games.css">
+</head>
+<body class="square-covers">
+    <header class="topbar">
+        <a href="index.html" class="logo">ry<span>.</span>ry</a>
+        <a href="index.html" class="system-status">← BACK</a>
+    </header>
+
+    <main>
+        <section class="archive-head">
+            <span class="section-label">ARCHIVE // 04</span>
+            <h1>Music</h1>
+            <div class="stats" id="stats"></div>
+        </section>
+
+        <section class="add-panel" id="addPanel" hidden>
+            <form class="row" id="searchForm">
+                <input id="searchInput" type="search" placeholder="Search for an album, song or artist" aria-label="Search for an album, song or artist" autocomplete="off">
+                <button class="primary">SEARCH</button>
+                <button type="button" id="manualBtn">ADD MANUALLY</button>
+            </form>
+            <p class="note" id="searchStatus" role="status"></p>
+            <div class="results" id="results"></div>
+            <div class="row tools">
+                <button type="button" id="exportBtn">EXPORT</button>
+                <button type="button" id="importBtn">IMPORT</button>
+                <input type="file" id="importFile" accept=".js,.json" hidden>
+                <span class="note">Saved in this browser. To publish, export and replace data/music.js.</span>
+            </div>
+        </section>
+
+        <div class="row filters">
+            <div class="tabs" id="tabs"></div>
+            <input id="filterInput" type="search" placeholder="Filter" aria-label="Filter my music">
+            <select id="typeFilter" aria-label="Type"><option value="">All types</option></select>
+            <select id="sort" aria-label="Sort">
+                <option value="score">Score</option>
+                <option value="title">Title</option>
+                <option value="added">Recently added</option>
+            </select>
+        </div>
+
+        <section class="game-grid" id="grid"></section>
+
+        <footer>
+            <span>PERSONAL ARCHIVE</span>
+            <span>MUSIC DATA FROM <a href="https://music.apple.com">APPLE MUSIC</a></span>
+        </footer>
+    </main>
+
+    <dialog id="editor" aria-labelledby="editorTitle">
+        <form method="dialog" id="editorForm">
+            <h2 id="editorTitle">Title</h2>
+            <label>Title <input name="title" required maxlength="150"></label>
+            <label>Artist <input name="artist" maxlength="150"></label>
+            <label>Cover image URL <input name="cover" type="url" pattern="https://.*" placeholder="https://"></label>
+            <div class="row">
+                <label>Type <select name="type"></select></label>
+                <label>Status <select name="status"></select></label>
+                <label>Score <select name="score"></select></label>
+            </div>
+            <div class="row">
+                <label>Year <input name="year" inputmode="numeric" pattern="[0-9]{4}"></label>
+            </div>
+            <label>Notes <textarea name="notes" rows="3"></textarea></label>
+            <div class="row">
+                <button class="primary">SAVE</button>
+                <button type="button" id="cancelBtn">CANCEL</button>
+                <button type="button" id="removeBtn" class="danger">REMOVE</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="data/music.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/archive.js"></script>
+</body>
+</html>

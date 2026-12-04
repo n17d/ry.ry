@@ -1,0 +1,97 @@
+[hidden] { display: none !important; }
+
+button, input, select, textarea { font: inherit; color: var(--silver); }
+
+button { cursor: pointer; }
+
+input, select, textarea, .row > button, .tabs button {
+    padding: 10px 12px;
+    font-size: 12px;
+    background: rgba(20, 38, 58, 0.6);
+    border: 1px solid var(--border);
+}
+
+option { background: var(--panel-solid); }
+
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.row > button:hover, .tabs button:hover { border-color: var(--blue); }
+.row > button.primary { background: var(--blue); color: #07101a; font-weight: 600; }
+.row > button.danger { margin-left: auto; color: #ff9a9a; }
+.note { color: var(--muted); font-size: 12px; }
+
+.archive-head { padding: 45px 0 28px; }
+.archive-head h1 {
+    margin: 10px 0 24px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+.stats { display: flex; flex-wrap: wrap; gap: 36px; }
+.stats strong { display: block; font-family: 'Orbitron', sans-serif; font-size: 20px; color: var(--blue); }
+.stats span { color: var(--muted); font-size: 11px; }
+
+.add-panel { padding: 18px; background: var(--panel); border: 1px solid var(--border); }
+#searchInput { flex: 1; min-width: 180px; }
+#searchStatus:not(:empty) { margin-top: 12px; }
+.tools { margin-top: 14px; }
+
+.results { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.results:not(:empty) { margin-top: 14px; }
+.result {
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px; text-align: left; font-size: 12px;
+    background: var(--panel-hover); border: 1px solid var(--border);
+}
+.result:hover { border-color: var(--blue); }
+.result .cover { width: 42px; flex-shrink: 0; }
+.result small { display: block; margin-top: 4px; color: var(--muted); }
+
+.filters { margin: 24px 0 16px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+.tabs .active { color: #07101a; background: var(--blue); }
+#filterInput { width: 130px; }
+
+.game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.game-grid > .note { grid-column: 1 / -1; padding: 40px 0; text-align: center; }
+
+.cover {
+    aspect-ratio: 3 / 4; display: grid; place-items: center; overflow: hidden;
+    background: linear-gradient(145deg, #344c68, #121d2c);
+    font-family: 'Orbitron', sans-serif; color: var(--blue-bright);
+}
+.cover img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
+
+.game-card {
+    position: relative; display: flex; flex-direction: column; text-align: left;
+    background: var(--panel); border: 1px solid var(--border); transition: 0.2s ease;
+}
+button.game-card:hover { border-color: var(--blue); transform: translateY(-3px); }
+.game-card .cover { width: 100%; font-size: 36px; }
+.score {
+    position: absolute; top: 8px; right: 8px; padding: 5px 8px;
+    background: rgba(8, 13, 22, 0.88); color: var(--blue-bright); font-size: 12px; font-weight: 600;
+}
+.info { padding: 12px; min-width: 0; width: 100%; overflow-wrap: anywhere; }
+.info h3 { margin: 6px 0; font-size: 14px; }
+.info p { color: var(--muted); font-size: 11px; }
+.info .notes { margin-top: 8px; white-space: pre-line; }
+.state { font-size: 10px; color: var(--muted); }
+.state.playing, .state.watching, .state.listening { color: #7fe0a8; }
+.state.completed { color: var(--blue); }
+.state.hold { color: #f0cf7a; }
+.state.dropped { color: #ff9a9a; }
+
+dialog {
+    width: min(440px, calc(100vw - 30px)); max-height: calc(100vh - 30px); margin: auto; padding: 24px;
+    background: var(--panel-solid); color: var(--silver); border: 1px solid var(--border);
+}
+dialog::backdrop { background: rgba(4, 8, 14, 0.8); }
+dialog form { display: grid; gap: 14px; }
+dialog h2 { font-family: 'Orbitron', sans-serif; font-size: 17px; }
+dialog label { flex: 1; display: grid; gap: 6px; color: var(--muted); font-size: 11px; }
+dialog input, dialog select, dialog textarea { width: 100%; min-width: 0; resize: vertical; }
+
+.square-covers .cover { aspect-ratio: 1; }
